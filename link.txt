@@ -1,1 +1,1 @@
-https://turning-receptor-immigration-swim.trycloudflare.com
+https://api.trycloudflare.com
