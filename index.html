@@ -480,8 +480,12 @@ $('check').onclick = async () => {
     $('check').disabled = true; $('check').textContent = 'Asking server…';
     try {
       const r = await api('/score/' + p.type, fd);
-      vis = r.health; visConf = photo.q.q * (r.calibrated ? 1 : 0.6); visW = 0.5;
-      $('heat').src = r.heatmap; $('heat').classList.remove('hidden');
+      if (r.health == null) {   // server model not reliable for this part yet: leave the photo out of the score
+        vis = null; $('photoStatus').textContent = 'Photo not scored: this part type needs more reference photos (admin). Health uses km, age and measurement only.';
+      } else {
+        vis = r.health; visConf = photo.q.q * (r.calibrated ? 1 : 0.6); visW = 0.5;
+        $('heat').src = r.heatmap; $('heat').classList.remove('hidden');
+      }
     } catch (e) { $('photoStatus').textContent = `Server unavailable (${e.message}), used the phone's comparison.`; }
     $('check').disabled = false; $('check').textContent = 'Check health';
   }
