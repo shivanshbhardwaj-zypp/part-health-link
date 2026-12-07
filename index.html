@@ -484,7 +484,7 @@ $('check').onclick = async () => {
         vis = null; $('photoStatus').textContent = 'Photo not scored: this part type needs more reference photos (admin). Health uses km, age and measurement only.';
       } else {
         vis = r.health; visConf = photo.q.q * (r.calibrated ? 1 : 0.6); visW = 0.5;
-        $('heat').src = r.heatmap; $('heat').classList.remove('hidden');
+        if (r.heatmap) { $('heat').src = r.heatmap; $('heat').classList.remove('hidden'); }   // trained regressors give no heatmap
       }
     } catch (e) { $('photoStatus').textContent = `Server unavailable (${e.message}), used the phone's comparison.`; }
     $('check').disabled = false; $('check').textContent = 'Check health';
