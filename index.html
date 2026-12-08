@@ -492,6 +492,10 @@ $('check').onclick = async () => {
     $('check').disabled = false; $('check').textContent = 'Check health';
   }
   const {pct, basis, parts, conf} = health(p.type, cur - p.installOdo, meas, $('cond').value, ageMonths, vis, visConf, visW);
+  if (parts.measured != null && photo && photoFile && srv().url) {   // gauge reading + good photo = one training example; don't block the result
+    const fd = new FormData(); fd.append('file', photoFile);
+    api(`/labelled/${p.type}?health=${parts.measured}`, fd).then(r => $('photoStatus').textContent += ` Saved for training (${r.total} so far).`).catch(() => {});
+  }
   $('breakdown').textContent = Object.entries(parts).map(([k, v]) => `${k}: ${v}%`).join(' · ') + ` · confidence: ${conf}%`;
   const [v, color] = verdictFor(pct);
   $('verdict').textContent = v; $('verdict').style.background = color;
