@@ -1,1 +1,1 @@
-https://precious-performances-launches-embassy.trycloudflare.com
+https://api.trycloudflare.com
