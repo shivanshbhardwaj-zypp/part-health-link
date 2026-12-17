@@ -1,1 +1,1 @@
-https://promises-textile-system-manor.trycloudflare.com
+https://api.trycloudflare.com
